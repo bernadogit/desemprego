@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Desemprego e Fome: Uma Relação Direta</title>
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #e74c3c;
+            --accent: #3498db;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --text: #333;
+            --text-light: #7f8c8d;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f9f9f9;
+            color: var(--text);
+            line-height: 1.6;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--dark));
+            color: white;
+            padding: 4rem 1rem;
+            text-align: center;
+        }
+        
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        header p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        nav {
+            background-color: white;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            padding: 1rem;
+            flex-wrap: wrap;
+        }
+        
+        nav li {
+            margin: 0 1rem;
+        }
+        
+        nav a {
+            color: var(--dark);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            transition: all 0.3s;
+        }
+        
+        nav a:hover {
+            background-color: var(--light);
+        }
+
+        /* Destaque para categoria ativa */
+        nav a.active {
+            font-weight: bold;
+            font-size: 1.1rem;
+            color: var(--secondary);
+            background-color: #fff5f5;
+        }
+        
+        section {
+            padding: 4rem 1rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            transition: all 0.3s ease;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+        }
+        
+        section h2 {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            color: var(--primary);
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        
+        section p {
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+        
+        /* Estilo para seção ativa */
+        section.active {
+            background-color: white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            padding: 4rem 2rem;
+            transform: translateY(-5px);
+        }
+        
+        section.active h2 {
+            font-size: 2.3rem;
+            font-weight: bold;
+            color: var(--secondary);
+        }
+        
+        section.active p {
+            font-weight: 600;
+        }
+        
+        /* Estatísticas */
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .stat-card {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .stat-card h3 {
+            font-size: 2.5rem;
+            color: var(--secondary);
+            margin-bottom: 1rem;
+        }
+        
+        /* Gráficos */
+        .charts-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .chart-card {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+        
+        .chart-card h3 {
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+        
+        .chart-bar {
+            background-color: var(--light);
+            height: 25px;
+            margin-bottom: 1rem;
+            border-radius: 12px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .chart-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent), var(--secondary));
+            border-radius: 12px;
+        }
+        
+        .chart-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+        }
+        
+        .chart-explanation {
+            background-color: #f8f9fa;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-top: 1.5rem;
+            font-size: 0.9rem;
+            border-left: 4px solid var(--accent);
+        }
+        
+        /* Solução Única */
+        .solution-container {
+            max-width: 800px;
+            margin: 2rem auto 0;
+        }
+        
+        .solution-card {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+            cursor: pointer;
+            border: 2px solid transparent;
+            text-align: center;
+        }
+        
+        .solution-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent);
+        }
+        
+        .solution-card h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: 1.8rem;
+        }
+        
+        .solution-card p {
+            margin-bottom: 1.5rem;
+        }
+        
+        .btn-detalhes {
+            background: linear-gradient(135deg, var(--accent), #2980b9);
+            color: white;
+            border: none;
+            padding: 0.8rem 2rem;
+            border-radius: 4px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .btn-detalhes:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        /* Detalhes da Solução */
+        .solution-details {
+            background-color: white;
+            padding: 3rem;
+            border-radius: 8px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            margin-top: 3rem;
+            display: none;
+        }
+        
+        .solution-details.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .solution-details h3 {
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            font-size: 2rem;
+            border-bottom: 3px solid var(--accent);
+            padding-bottom: 0.5rem;
+        }
+        
+        .solution-details h4 {
+            color: var(--dark);
+            margin: 2rem 0 1rem;
+            font-size: 1.5rem;
+        }
+        
+        .solution-details ul, .solution-details ol {
+            margin-left: 2rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .solution-details li {
+            margin-bottom: 0.8rem;
+        }
+        
+        .highlight-box {
+            background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+            padding: 2rem;
+            border-radius: 8px;
+            border-left: 5px solid var(--accent);
+            margin: 2rem 0;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .stat-item {
+            background-color: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+            border-top: 4px solid var(--accent);
+        }
+        
+        .stat-number {
+            font-size: 2.2rem;
+            font-weight: bold;
+            color: var(--secondary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .implementation-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        
+        .step-card {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            border-top: 4px solid var(--accent);
+        }
+        
+        .step-number {
+            display: inline-block;
+            background-color: var(--accent);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+        
+        .close-details {
+            background-color: var(--secondary);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 4px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 2rem;
+            transition: all 0.3s;
+        }
+        
+        .close-details:hover {
+            background-color: #c0392b;
+            transform: translateY(-2px);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 3rem 1rem 1rem;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            color: var(--light);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        /* Responsividade */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2rem;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            nav li {
+                margin: 0.5rem 0;
+            }
+            
+            section {
+                padding: 3rem 1rem;
+            }
+            
+            section.active {
+                padding: 3rem 1.5rem;
+            }
+            
+            .solution-details {
+                padding: 2rem 1.5rem;
+            }
+        }
+    
+.botao-cadastro {
+  display: inline-block;
+  background-color: #2563eb; /* azul */
+  color: white;
+  padding: 14px 28px;
+  border-radius: 10px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.3s, transform 0.2s;
+  margin-top: 2rem;
+}
+
+.botao-cadastro:hover {
+  background-color: #1e40af; /* azul mais escuro ao passar o mouse */
+  transform: translateY(-2px);
+}
+
+</style>
+</head>
+<body>
+    <header>
+        <div>
+            <h1>Desemprego e Fome: Uma Relação Direta</h1>
+            <p>Entenda como o desemprego contribui para a insegurança alimentar e descubra possíveis soluções</p>
+        </div>
+    </header>
+    
+    <nav>
+        <div>
+            <ul>
+                <li><a href="#relacao">Relação</a></li>
+                <li><a href="#estatisticas">Estatísticas</a></li>
+                <li><a href="#graficos">Gráficos</a></li>
+                <li><a href="#solucao">Solução</a></li>
+                <li><a href="#contato">Contato</a></li>
+            </ul>
+        </div>
+    </nav>
+    
+    <section id="relacao">
+        <div>
+            <h2>A Relação entre Desemprego e Fome</h2>
+            <p>O desemprego é um dos principais fatores que contribuem para a fome e a insegurança alimentar em todo o mundo. Quando as pessoas perdem seus empregos, perdem também sua principal fonte de renda, o que dificulta o acesso a alimentos nutritivos em quantidade suficiente.</p>
+            
+            <p>Esta relação é especialmente preocupante em países em desenvolvimento, onde os sistemas de proteção social são menos robustos. No entanto, mesmo em nações desenvolvidas, o desemprego prolongado pode levar à insegurança alimentar, especialmente entre populações vulneráveis.</p>
+            
+            <p>Além do impacto direto na capacidade de comprar alimentos, o desemprego também afeta a saúde mental, o que pode levar a padrões alimentares inadequados e ao agravamento de problemas de saúde relacionados à nutrição.</p>
+        </div>
+    
+<div style="text-align: center;">
+  <a href="cadastro.html" target="_blank" class="botao-cadastro">
+    Ir para o site de cadastro
+  </a>
+</div>
+
+</section>
+    
+    <section id="estatisticas">
+        <div>
+            <h2>Estatísticas Alarmantes</h2>
+            <div class="stats-container">
+                <div class="stat-card">
+                    <h3>33%</h3>
+                    <p>das famílias com desempregados enfrentam insegurança alimentar no Brasil</p>
+                </div>
+                <div class="stat-card">
+                    <h3>820M</h3>
+                    <p>de pessoas passam fome no mundo, muitas devido ao desemprego</p>
+                </div>
+                <div class="stat-card">
+                    <h3>3x</h3>
+                    <p>maior probabilidade de insegurança alimentar entre desempregados</p>
+                </div>
+                <div class="stat-card">
+                    <h3>55%</h3>
+                    <p>dos desempregados relatam dificuldades para alimentar a família adequadamente</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="graficos">
+        <div>
+            <h2>Gráficos e Dados</h2>
+            <div class="charts-container">
+                <div class="chart-card">
+                    <h3>Taxa de Desemprego vs Insegurança Alimentar</h3>
+                    <div class="chart-label">
+                        <span>Região com maior desemprego</span>
+                        <span>85%</span>
+                    </div>
+                    <div class="chart-bar">
+                        <div class="chart-fill" style="width: 85%"></div>
+                    </div>
+                    
+                    <div class="chart-label">
+                        <span>Região com desemprego moderado</span>
+                        <span>60%</span>
+                    </div>
+                    <div class="chart-bar">
+                        <div class="chart-fill" style="width: 60%"></div>
+                    </div>
+                    
+                    <div class="chart-label">
+                        <span>Região com baixo desemprego</span>
+                        <span>45%</span>
+                    </div>
+                    <div class="chart-bar">
+                        <div class="chart-fill" style="width: 45%"></div>
+                    </div>
+                    
+                    <div class="chart-label">
+                        <span>Região com menor desemprego</span>
+                        <span>25%</span>
+                    </div>
+                    <div class="chart-bar">
+                        <div class="chart-fill" style="width: 25%"></div>
+                    </div>
+                    
+                    <div class="chart-explanation">
+                        <p><strong>Explicação:</strong> Este gráfico mostra a correlação direta entre o desemprego e a insegurança alimentar. Em regiões com maior taxa de desemprego (85%), 85% da população enfrenta algum nível de insegurança alimentar. Já em regiões com menor desemprego (25%), apenas 25% da população sofre com esse problema.</p>
+                    </div>
+                </div>
+                
+                <div class="chart-card">
+                    <h3>Impacto do Desemprego na Qualidade da Alimentação</h3>
+                    <div class="chart-label">
+                        <span>Redução drástica na qualidade</span>
+                        <span>90%</span>
+                    </div>
+                    <div class="chart-bar">
+                        <div class="chart-fill" style="width: 90%"></div>
+                    </div>
+                    
+                    <div class="chart-label">
+                        <span>Redução significativa</span>
+                        <span>75%</span>
+                    </div>
+                    <div class="chart-bar">
+                        <div class="chart-fill" style="width: 75%"></div>
+                    </div>
+                    
+                    <div class="chart-label">
+                        <span>Redução moderada</span>
+                        <span>50%</span>
+                    </div>
+                    <div class="chart-bar">
+                        <div class="chart-fill" style="width: 50%"></div>
+                    </div>
+                    
+                    <div class="chart-label">
+                        <span>Redução leve</span>
+                        <span>30%</span>
+                    </div>
+                    <div class="chart-bar">
+                        <div class="chart-fill" style="width: 30%"></div>
+                    </div>
+                    
+                    <div class="chart-explanation">
+                        <p><strong>Explicação:</strong> Este gráfico demonstra como o desemprego afeta a qualidade da alimentação. Entre famílias com desempregados, 90% relatam uma redução drástica na qualidade dos alimentos consumidos, enquanto 75% experimentam redução significativa. Apenas 30% relatam uma redução leve na qualidade alimentar.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="solucao">
+        <div>
+            <h2>Solução Proposta</h2>
+            <p>Baseado na análise dos dados, identificamos que a <strong>Proteção Social</strong> é a solução mais eficaz para combater a fome causada pelo desemprego.</p>
+            
+            <div class="solution-container">
+                <div class="solution-card" id="protecao-social-card">
+                    <h3>Proteção Social</h3>
+                    <p>Ampliação de programas de transferência de renda, seguro-desemprego e auxílio alimentação para famílias em situação de pobreza.</p>
+                    <p>Esta solução oferece um apoio imediato às famílias afetadas pelo desemprego, garantindo acesso a alimentos básicos enquanto buscam recolocação no mercado de trabalho.</p>
+                    <button class="btn-detalhes" id="btn-detalhes">
+                        Ver Solução Detalhada
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Detalhes da Solução -->
+            <div class="solution-details" id="protecao-social-details">
+                <h3>Proteção Social - Solução Detalhada</h3>
+                <p>A Proteção Social compreende um conjunto de políticas e programas destinados a reduzir e prevenir a pobreza, a vulnerabilidade e a exclusão social ao longo do ciclo de vida. No contexto do desemprego e fome, a proteção social atua como uma rede de segurança que impede que famílias caiam na pobreza extrema quando perdem sua fonte de renda.</p>
+                
+                <div class="highlight-box">
+                    <h4>Impacto Imediato</h4>
+                    <p>Programas de proteção social podem reduzir a insegurança alimentar grave em até <strong>60%</strong> entre famílias beneficiadas, proporcionando alívio imediato enquanto buscam recolocação no mercado de trabalho.</p>
+                </div>
+                
+                <h4>Componentes da Proteção Social</h4>
+                
+                <div class="implementation-steps">
+                    <div class="step-card">
+                        <div class="step-number">1</div>
+                        <h4>Transferência de Renda</h4>
+                        <p>Programas como Bolsa Família, Renda Básica e auxílios emergenciais que garantem um mínimo de recursos para aquisição de alimentos.</p>
+                        <ul>
+                            <li>Benefício mensal para famílias em situação de pobreza</li>
+                            <li>Condicionado à frequência escolar e vacinação</li>
+                            <li>Foco em mulheres como titulares do benefício</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="step-card">
+                        <div class="step-number">2</div>
+                        <h4>Seguro-Desemprego</h4>
+                        <p>Ampliação e fortalecimento do seguro-desemprego como direito do trabalhador formalmente desempregado.</p>
+                        <ul>
+                            <li>Ampliação do período de benefício</li>
+                            <li>Inclusão de trabalhadores informais</li>
+                            <li>Associação com programas de requalificação</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="step-card">
+                        <div class="step-number">3</div>
+                        <h4>Auxílio-Alimentação</h4>
+                        <p>Programas específicos de complementação alimentar para famílias com crianças, idosos e pessoas com necessidades especiais.</p>
+                        <ul>
+                            <li>Vale-alimentação para famílias vulneráveis</li>
+                            <li>Programa de alimentação escolar universal</li>
+                            <li>Restaurantes populares e bancos de alimentos</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <h4>Impacto Esperado</h4>
+                
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-number">60%</div>
+                        <p>Redução da insegurança alimentar grave</p>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">40%</div>
+                        <p>Aumento no consumo de alimentos nutritivos</p>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">25%</div>
+                        <p>Melhoria nos indicadores de saúde infantil</p>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">3.2x</div>
+                        <p>Retorno econômico para cada real investido</p>
+                    </div>
+                </div>
+                
+                <h4>Implementação em 4 Fases</h4>
+                
+                <h5>Fase 1: Emergencial (0-6 meses)</h5>
+                <ul>
+                    <li>Identificação das famílias em situação de vulnerabilidade alimentar</li>
+                    <li>Ativação de auxílios emergenciais</li>
+                    <li>Expansão da rede de restaurantes populares</li>
+                </ul>
+                
+                <h5>Fase 2: Consolidação (6-18 meses)</h5>
+                <ul>
+                    <li>Implementação de programa de transferência de renda permanente</li>
+                    <li>Ampliação do seguro-desemprego</li>
+                    <li>Fortalecimento do programa de alimentação escolar</li>
+                </ul>
+                
+                <h5>Fase 3: Expansão (18-36 meses)</h5>
+                <ul>
+                    <li>Inclusão de trabalhadores informais nos sistemas de proteção</li>
+                    <li>Implementação de programas de capacitação associados</li>
+                    <li>Expansão para populações rurais e comunidades tradicionais</li>
+                </ul>
+                
+                <h5>Fase 4: Sustentabilidade (36+ meses)</h5>
+                <ul>
+                    <li>Avaliação contínua e ajustes nos programas</li>
+                    <li>Integração com políticas de geração de emprego</li>
+                    <li>Fortalecimento da rede de proteção como política de estado</li>
+                </ul>
+                
+                <button class="close-details" id="close-details">Fechar Detalhes</button>
+            </div>
+        </div>
+    </section>
+    
+    <footer id="contato">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Sobre este Projeto</h3>
+                <p>Este site foi desenvolvido como parte de um trabalho acadêmico sobre a relação entre desemprego e fome, com o objetivo de conscientizar e propor soluções.</p>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Fontes de Pesquisa</h3>
+                <p>IBGE, FAO, ONU, OIT e outras organizações internacionais que estudam desemprego e segurança alimentar.</p>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Contato</h3>
+                <p>Email: contato@desempregoefome.org</p>
+                <p>Telefone: (11) 99999-9999</p>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2023 - Desemprego e Fome: Uma Relação Direta. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Função para destacar a seção ativa durante a rolagem
+        function destacarSecaoAtiva() {
+            const secoes = document.querySelectorAll('section');
+            const menuLinks = document.querySelectorAll('nav a');
+            
+            // Opções para o Intersection Observer
+            const opcoes = {
+                threshold: 0.5,
+                rootMargin: '-20% 0px -70% 0px'
+            };
+            
+            const observador = new IntersectionObserver((entradas) => {
+                entradas.forEach(entrada => {
+                    if (entrada.isIntersecting) {
+                        // Remove a classe 'active' de todas as seções
+                        secoes.forEach(sec => sec.classList.remove('active'));
+                        
+                        // Adiciona a classe 'active' apenas à seção visível
+                        entrada.target.classList.add('active');
+                        
+                        // Atualiza o menu de navegação
+                        menuLinks.forEach(link => {
+                            link.classList.remove('active');
+                            if (link.getAttribute('href') === `#${entrada.target.id}`) {
+                                link.classList.add('active');
+                            }
+                        });
+                    }
+                });
+            }, opcoes);
+            
+            // Observa cada seção
+            secoes.forEach(sec => observador.observe(sec));
+        }
+        
+        // Função para mostrar/ocultar detalhes da solução
+        function gerenciarDetalhesSolucao() {
+            const btnDetalhes = document.getElementById('btn-detalhes');
+            const detalhes = document.getElementById('protecao-social-details');
+            const btnFechar = document.getElementById('close-details');
+            
+            btnDetalhes.addEventListener('click', function() {
+                detalhes.classList.add('active');
+                // Rola suavemente para os detalhes
+                detalhes.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+            
+            btnFechar.addEventListener('click', function() {
+                detalhes.classList.remove('active');
+                // Rola de volta para a seção de solução
+                document.getElementById('solucao').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        }
+        
+        // Suaviza a rolagem para os links de âncora
+        function suavizarRolagem() {
+            document.querySelectorAll('nav a').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    const targetSection = document.querySelector(targetId);
+                    
+                    window.scrollTo({
+                        top: targetSection.offsetTop - 20,
+                        behavior: 'smooth'
+                    });
+                });
+            });
+        }
+        
+        // Inicializa as funções quando a página carrega
+        document.addEventListener('DOMContentLoaded', function() {
+            destacarSecaoAtiva();
+            gerenciarDetalhesSolucao();
+            suavizarRolagem();
+        });
+    </script>
+</body>
+</html>
